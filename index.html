@@ -9,16 +9,29 @@
     <form action="">
         <label for="name" >Name:    </label>
         <input type="text" name="name" id="name">
+        <label for="email">Email:   </label>
+        <input type="email" name="email" id="email">
         <button type="submit" onclick="handleSubmit(event)">Submit</button>
+        <p id="error-message" style="color: red;"></p>
     </form>
     <script>
-        var nameInput = document.getElementById('name').value;
+        
 
         function handleSubmit(event) {
             event.preventDefault();
-            regex = /^[a-zA-Z]+$/;
-            if (!(regex.test(nameInput))) {
-                alert('Enter valid  name');
+            var nameInput = document.getElementById('name').value;
+            let errorMessage=[];
+            name_regex = /^[a-zA-Z]+$/;
+            email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!(name_regex.test(nameInput))) {
+                errorMessage.push("Name should only contain letters.");
+            }
+            if (!(email_regex.test(document.getElementById('email').value))) {
+                errorMessage.push("Email should be in a valid format.");
+            }
+            if (errorMessage.length > 0) {
+                document.getElementById('error-message').innerText = errorMessage.join("\n");
             } 
         }   
     </script>

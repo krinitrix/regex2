@@ -11,8 +11,12 @@
         <input type="text" name="name" id="name">
         <label for="email">Email:   </label>
         <input type="email" name="email" id="email">
+        <label for="phone">Phone:   </label>
+        <input type="number" name="phone" id="phone">
         <button type="submit" onclick="handleSubmit(event)">Submit</button>
         <p id="error-message" style="color: red;"></p>
+        <p id="success-message" style="color: green;"></p>
+
     </form>
     <script>
         
@@ -23,6 +27,7 @@
             let errorMessage=[];
             name_regex = /^[a-zA-Z]+$/;
             email_regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            phone_regex = /^[6-9]\d{9}$/;
 
             if (!(name_regex.test(nameInput))) {
                 errorMessage.push("Name should only contain letters.");
@@ -30,9 +35,17 @@
             if (!(email_regex.test(document.getElementById('email').value))) {
                 errorMessage.push("Email should be in a valid format.");
             }
+            if (!(phone_regex.test(document.getElementById('phone').value))) {
+                errorMessage.push("Phone should be a 10-digit number. beginning with 6, 7, 8, or 9.");
+            }
             if (errorMessage.length > 0) {
                 document.getElementById('error-message').innerText = errorMessage.join("\n");
+                document.getElementById('success-message').innerText = "";
             } 
+            else {
+                document.getElementById('success-message').innerText = "Form submitted successfully!";
+                document.getElementById('error-message').innerText = "";
+            }
         }   
     </script>
 </body>

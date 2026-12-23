@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <label for="name" >Name:    </label>
+        <input type="text" name="name" id="name">
+        <button type="submit" onclick="handleSubmit(event)">Submit</button>
+    </form>
+    <script>
+        var nameInput = document.getElementById('name').value;
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            regex = /^[a-zA-Z]+$/;
+            if (!(regex.test(nameInput))) {
+                alert('Enter valid  name');
+            } 
+        }   
+    </script>
+</body>
+</html>
